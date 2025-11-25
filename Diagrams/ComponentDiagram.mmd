@@ -1,0 +1,22 @@
+graph TB
+    subgraph "Система управления заказами"
+        UI[UserInterface<br/>Пользовательский интерфейс]
+        OC[OrderController<br/>Контроллер заказов]
+        PC[PaymentController<br/>Контроллер платежей]
+        DC[DeliveryController<br/>Контроллер доставки]
+        DB[(Database<br/>База данных)]
+    end
+
+    UI -->|создает заказ| OC
+    OC -->|передает заказ для оплаты| PC
+    OC -->|организует доставку| DC
+    OC -->|сохраняет/получает заказы| DB
+    PC -->|сохраняет платежи| DB
+    DC -->|сохраняет информацию о доставке| DB
+
+    style UI fill:#e1f5ff
+    style OC fill:#fff4e1
+    style PC fill:#ffe1f5
+    style DC fill:#e1ffe1
+    style DB fill:#f5e1ff
+

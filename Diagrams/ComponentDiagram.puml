@@ -1,0 +1,38 @@
+@startuml ComponentDiagram
+!theme plain
+skinparam componentStyle rectangle
+
+title Диаграмма компонентов системы управления заказами
+
+package "Система управления заказами" {
+    component [UserInterface] as UI {
+        note right : Пользовательский интерфейс\nдля взаимодействия\nс системой
+    }
+    
+    component [OrderController] as OC {
+        note right : Контроллер управления\nзаказами
+    }
+    
+    component [PaymentController] as PC {
+        note right : Контроллер обработки\nплатежей
+    }
+    
+    component [DeliveryController] as DC {
+        note right : Контроллер управления\nдоставкой
+    }
+    
+    component [Database] as DB {
+        note right : База данных для\nхранения информации
+    }
+}
+
+' Взаимодействия между компонентами
+UI --> OC : создает заказ
+OC --> PC : передает заказ для оплаты
+OC --> DC : организует доставку
+OC --> DB : сохраняет/получает заказы
+PC --> DB : сохраняет платежи
+DC --> DB : сохраняет информацию о доставке
+
+@enduml
+

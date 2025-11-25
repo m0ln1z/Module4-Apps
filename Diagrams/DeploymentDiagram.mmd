@@ -1,0 +1,33 @@
+graph TB
+    subgraph "Client Device"
+        ClientApp[Client Application]
+        ClientUI[User Interface]
+        ClientApp --> ClientUI
+    end
+
+    subgraph "Application Server"
+        AppLogic[Application Logic]
+        OC[OrderController]
+        PC[PaymentController]
+        DC[DeliveryController]
+        AppLogic --> OC
+        AppLogic --> PC
+        AppLogic --> DC
+    end
+
+    subgraph "Database Server"
+        subgraph "Database"
+            Orders[(Orders)]
+            Payments[(Payments)]
+            Deliveries[(Deliveries)]
+            Customers[(Customers)]
+        end
+    end
+
+    ClientApp -->|HTTP/HTTPS| AppLogic
+    AppLogic -->|SQL Connection| Database
+
+    style ClientDevice fill:#e1f5ff
+    style AppServer fill:#fff4e1
+    style DBServer fill:#f5e1ff
+

@@ -1,0 +1,53 @@
+@startuml DeploymentDiagram
+!theme plain
+skinparam nodeStyle rectangle
+
+title Диаграмма развертывания системы управления заказами
+
+node "Client Device" as Client {
+    component [Client Application] as ClientApp
+    component [User Interface] as ClientUI
+    ClientApp --> ClientUI
+}
+
+node "Application Server" as AppServer {
+    component [OrderController] as OC
+    component [PaymentController] as PC
+    component [DeliveryController] as DC
+    component [Application Logic] as AppLogic
+    
+    AppLogic --> OC
+    AppLogic --> PC
+    AppLogic --> DC
+}
+
+node "Database Server" as DBServer {
+    database "Database" as DB {
+        component [Orders] as Orders
+        component [Payments] as Payments
+        component [Deliveries] as Deliveries
+        component [Customers] as Customers
+    }
+}
+
+' Связи между узлами
+ClientApp --> AppServer : HTTP/HTTPS
+AppServer --> DBServer : SQL Connection
+
+note right of Client
+    Клиентское устройство
+    (ПК, планшет, смартфон)
+end note
+
+note right of AppServer
+    Сервер приложений
+    Обрабатывает бизнес-логику
+end note
+
+note right of DBServer
+    Сервер базы данных
+    Хранит все данные системы
+end note
+
+@enduml
+
